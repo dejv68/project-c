@@ -4,16 +4,18 @@
 int game();  //choose game mode
 int coin();  //coin flip game
 int betv();  // bet value
+int usrg();  //user input
 
 int main() {
-	int money = 500, bet, mode, coinf, betval;
+	int money = 500, bet, mode, coinf, betval, usrgues;  //int all things
 	printf("Welcome, good luck\n");
 
 	while (money > 0) {
-	    printf("You have %d money\n", money);
+	    printf("Credit: %d\n", money);
 	    mode = game();
 
 	    if (mode == 0) {
+		printf("Finnal credit: %d\n", money);
 		return 0;
 		exit;
 	    }
@@ -21,17 +23,21 @@ int main() {
 	    if (mode == 1) {
 		coinf = coin();  //coinf = coin() 
 	    	betval = betv();  //betval = betv()
-	    	if (coinf == 1) {
+		printf("1 = heads\n2 = tails\n");
+		usrgues = usrg();  //usrgues = usrg()
+	    	if (coinf == usrgues) {
 	    	    printf("You won!!\n");
 	    	    money = money + betval;
 		}
-		else if(coinf == 0) {
+		else if(coinf != usrgues) {
 		    printf("Better luck next time\n");
 		    money = money - betval;
 	    	}
+
 	    }
 	
 	}
+	printf("Finnal credit: %d\n", money);
 	return 0;
 }
 
@@ -55,3 +61,10 @@ int betv() {
     scanf("%d", &bet);
     return bet;
 }
+
+int usrg() {
+    int input;
+    scanf("%d", &input);
+    return input;
+}
+
