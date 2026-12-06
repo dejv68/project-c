@@ -1,21 +1,35 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int game();
-int coin();
+int game();  //choose game mode
+int coin();  //coin flip game
+int betv();  // bet value
 
 int main() {
-	int money = 500, bet, mode;
-	printf("Hi welcome, good luck\n");
+	int money = 500, bet, mode, coinf, betval;
+	printf("Welcome, good luck\n");
 
 	while (money > 0) {
-		mode = game();
+	    printf("You have %d money\n", money);
+	    mode = game();
 
-		if (mode == 1) {
-			coin();
-			printf("\ndick\n");
+	    if (mode == 0) {
+		return 0;
+		exit;
+	    }
 
+	    if (mode == 1) {
+		coinf = coin();  //coinf = coin() 
+	    	betval = betv();  //betval = betv()
+	    	if (coinf == 1) {
+	    	    printf("You won!!\n");
+	    	    money = money + betval;
 		}
+		else if(coinf == 0) {
+		    printf("Better luck next time\n");
+		    money = money - betval;
+	    	}
+	    }
 	
 	}
 	return 0;
@@ -23,8 +37,8 @@ int main() {
 
 int game() {
 	int mode;
-	printf("Chose your game: \n");
-	printf("1.Coin flip\n");
+	printf("\nChose your game: \n");
+	printf("0.Exit\n1.Coin flip\n");
 	scanf("%d", &mode);
 	return mode;
 }
@@ -35,3 +49,9 @@ int coin() {
 	return flip;
 }
 
+int betv() {
+    int bet;
+    printf("How much do you want to bet: \n");
+    scanf("%d", &bet);
+    return bet;
+}
