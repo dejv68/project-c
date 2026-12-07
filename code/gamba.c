@@ -30,7 +30,7 @@ int main() {
 		printf("1 = heads\n2 = tails\n");
 		usrgues = usrg();  //usrgues = usrg()
 	    	
-		if (coinf == usrgues) {
+		if (coinf == usrgues - 1) {
 	    	    printf("You won!!\n");
 	    	    money = money + betval;
 		}
