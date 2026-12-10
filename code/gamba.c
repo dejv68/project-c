@@ -9,7 +9,7 @@ int usrg();  //user input
 
 int main() {
 	int money = 500, bet, mode, coinf, betval, usrgues;  //int all things
-	int numgs;
+	int numg;
 	printf("Welcome, good luck\n");
 
 	while (money > 0) {
@@ -25,35 +25,36 @@ int main() {
 	    
 	    //mode 1 coin flip
 	    else if (mode == 1) {
+
 		coinf = coin();  //coinf = coin() 
-	    	betval = betv();  //betval = betv()
-		printf("1 = heads\n2 = tails\n");
+	   	betval = betv();  //betval = betv()
+		printf("1 = heads\n2 = tails\n");  //asks user to choose
 		usrgues = usrg();  //usrgues = usrg()
-	    	
-		if (coinf == usrgues - 1) {
+		usrgues = usrgues - 1;  //subtracks 1 to user gues
+
+			if (coinf == usrgues) {
 	    	    printf("You won!!\n");
 	    	    money = money + betval;
-		}
-		
-		else if(coinf != usrgues) {
-		    printf("Better luck next time\n");
-		    money = money - betval;
-	    	}
+			}
+			else if(coinf != usrgues) {
+			    printf("Better luck next time\n");
+		    	money = money - betval;
+		    }
 
 	    }
 	    
 	    //mode 2 Guess number
 	    else if (mode == 2) {
-		numgs = gnum();
+		numg = gnum();
 		usrgues = usrg();
-		if (usrgues == gnum) {
-		    printf("Good guess\n");
-		    money = money + 500;
-		}
-		else if (usrgues != gnum) {
-		    printf("Wrong guess\n");
-		    money = money - 200;
-		}
+			if (usrgues == numg) {
+			    printf("Good guess\n");
+			    money = money + 500;
+			}
+			else if (usrgues != numg) {
+			    printf("Wrong guess\n");
+			    money = money - 200;
+			}
 
 	    }
 
@@ -91,7 +92,7 @@ int usrg() {
 
 int gnum() {
     int num = rand() % 11;
-    printf("Guess number between 0-10");
+    printf("Guess number between 0-10\n");
     return num;
 }
 
